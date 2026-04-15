@@ -1,0 +1,53 @@
+task: detection
+
+#num_classes: 7
+#num_classes: 10
+#num_classes: 6
+num_classes: 6
+remap_mscoco_category: True
+
+train_dataloader: 
+  type: DataLoader
+  dataset: 
+    type: CocoDetection
+#    img_folder: /home/chensen/DataAll/GC10-COCO-640/train2017/
+#    ann_file: /home/chensen/DataAll/GC10-COCO-640/annotations/instances_train2017.json
+#    img_folder: /home/chensen/DataAll/CR7-DET/train2017/
+#    ann_file: /home/chensen/DataAll/CR7-DET/annotations/instances_train2017.json
+
+#    img_folder: /home/chensen/DataAll/SPWD-640/train2017/
+#    ann_file: /home/chensen/DataAll/SPWD-640/annotations/instances_train2017.json
+
+    img_folder: /home/chensen/DataAll/NEU-DET-200-enhance/train2017/
+    ann_file: /home/chensen/DataAll/NEU-DET-200-enhance/annotations/instances_train2017.json
+    transforms:
+      type: Compose
+      ops: ~
+  shuffle: True
+  batch_size: 8
+  num_workers: 4
+  drop_last: True 
+
+
+val_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+#    img_folder: /home/chensen/DataAll/GC10-COCO-640/val2017/
+#    ann_file: /home/chensen/DataAll/GC10-COCO-640/annotations/instances_val2017.json
+#    img_folder: /home/chensen/DataAll/CR7-DET/val2017/
+#    ann_file: /home/chensen/DataAll/CR7-DET/annotations/instances_val2017.json
+
+#    img_folder: /home/chensen/DataAll/SPWD-640/val2017/
+#    ann_file: /home/chensen/DataAll/SPWD-640/annotations/instances_val2017.json
+
+    img_folder: /home/chensen/DataAll/NEU-DET-200-enhance/val2017/
+    ann_file: /home/chensen/DataAll/NEU-DET-200-enhance/annotations/instances_val2017.json
+    transforms:
+      type: Compose
+      ops: ~ 
+
+  shuffle: False
+  batch_size: 8
+  num_workers: 4
+  drop_last: False
